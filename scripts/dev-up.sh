@@ -20,6 +20,10 @@ fi
 if command -v docker >/dev/null 2>&1 && docker info >/dev/null 2>&1; then
   echo "Docker encontrado. Subindo Postgres, Valkey, NATS, S3 (Moto), Prometheus e Grafana..."
   docker compose up -d
+  # Prometheus nao usa bind mount (trava neste Docker Desktop):
+  # copia o config para o volume e reinicia o container.
+  docker cp monitoring/prometheus.yml project-zero-prometheus-1:/etc/prometheus/prometheus.yml
+  docker restart project-zero-prometheus-1 >/dev/null
   echo "Rodando migrations..."
   cd backend
   npm ci

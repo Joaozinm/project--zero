@@ -33,6 +33,10 @@ if (Test-Command docker) {
     if ($dockerOk) {
         Write-Host "Docker encontrado. Subindo Postgres, Valkey, NATS, S3 (Moto), Prometheus e Grafana..."
         docker compose up -d
+        # Prometheus nao usa bind mount (trava neste Docker Desktop):
+        # copia o config para o volume e reinicia o container.
+        docker cp monitoring/prometheus.yml project-zero-prometheus-1:/etc/prometheus/prometheus.yml
+        docker restart project-zero-prometheus-1 | Out-Null
         Write-Host "Rodando migrations..."
         Set-Location backend
         npm ci

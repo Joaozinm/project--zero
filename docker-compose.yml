@@ -49,7 +49,10 @@ services:
     ports:
       - "${PROMETHEUS_PORT:-9090}:9090"
     volumes:
-      - ./monitoring/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      # Sem bind mount: montar arquivo do Windows trava a criacao do
+      # container neste Docker Desktop (verificado 2026-12-08). O config
+      # vai para o volume via `docker cp` (ver scripts/dev-up.*).
+      - promconfig:/etc/prometheus
     env_file:
       - .env
 
@@ -68,3 +71,4 @@ services:
 volumes:
   pgdata:
   grafanadata:
+  promconfig:
