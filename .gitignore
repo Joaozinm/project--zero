@@ -1,0 +1,17 @@
+# Dependencies and build output
+node_modules/
+dist/
+logs/
+
+# Environment and secrets
+.env
+.env.local
+
+# Unreal Engine
+Binaries/
+Intermediate/
+Saved/
+DerivedDataCache/
+*.pdb
+*.suo
+.vs/

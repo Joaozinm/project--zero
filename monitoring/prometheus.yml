@@ -1,0 +1,10 @@
+# Configuração mínima do Prometheus (Fase 0).
+# Só coleta as próprias métricas por enquanto. O backend expõe
+# /metrics numa fase posterior.
+global:
+  scrape_interval: 15s
+
+scrape_configs:
+  - job_name: prometheus
+    static_configs:
+      - targets: ["localhost:9090"]
