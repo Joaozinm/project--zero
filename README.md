@@ -43,7 +43,7 @@ Passos:
 ./scripts/dev-up.sh
 ```
 
-O script checa Node e Docker. Se o Docker estiver presente, sobe Postgres, Valkey, NATS, MinIO, Prometheus e Grafana com `docker compose up -d` e roda as migrations. Se não estiver, sobe só o backend em modo degraded, sem banco.
+O script checa Node e Docker. Se o Docker estiver presente, sobe Postgres, Valkey, NATS, S3 (Moto), Prometheus e Grafana com `docker compose up -d` e roda as migrations. Se não estiver, sobe só o backend em modo degraded, sem banco.
 
 Backend em `http://localhost:8080`:
 
@@ -72,7 +72,7 @@ project-zero/
   docs/               ARCHITECTURE.md, SECURITY.md
   scripts/            dev-up.ps1, dev-up.sh
   monitoring/         prometheus.yml (config mínima)
-  docker-compose.yml  Postgres, Valkey, NATS, MinIO, Prometheus, Grafana
+  docker-compose.yml  Postgres, Valkey, NATS, S3 (Moto), Prometheus, Grafana
 ```
 
 ## Regras de segurança, resumidas

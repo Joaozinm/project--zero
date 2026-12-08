@@ -31,7 +31,7 @@ if (Test-Command docker) {
     } catch { $dockerOk = $false }
 
     if ($dockerOk) {
-        Write-Host "Docker encontrado. Subindo Postgres, Valkey, NATS, MinIO, Prometheus e Grafana..."
+        Write-Host "Docker encontrado. Subindo Postgres, Valkey, NATS, S3 (Moto), Prometheus e Grafana..."
         docker compose up -d
         Write-Host "Rodando migrations..."
         Set-Location backend

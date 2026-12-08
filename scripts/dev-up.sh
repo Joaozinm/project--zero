@@ -18,7 +18,7 @@ if [ ! -f ".env" ]; then
 fi
 
 if command -v docker >/dev/null 2>&1 && docker info >/dev/null 2>&1; then
-  echo "Docker encontrado. Subindo Postgres, Valkey, NATS, MinIO, Prometheus e Grafana..."
+  echo "Docker encontrado. Subindo Postgres, Valkey, NATS, S3 (Moto), Prometheus e Grafana..."
   docker compose up -d
   echo "Rodando migrations..."
   cd backend

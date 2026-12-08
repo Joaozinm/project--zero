@@ -32,17 +32,15 @@ services:
     env_file:
       - .env
 
-  minio:
-    image: quay.io/minio/minio
-    command: ["server", "/data", "--console-address", ":9001"]
-    environment:
-      MINIO_ROOT_USER: ${MINIO_ROOT_USER:-minio-dev}
-      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD:-dev-only-change-me-minio}
+  # Objetos S3 em dev: as imagens publicas do MinIO foram removidas
+  # (repo apagado do Docker Hub, quay.io exige auth; verificado 2026-12-08).
+  # O Moto expoe a mesma API S3 na porta 9000; o alvo de producao segue S3/R2.
+  # Dados do S3 mock sao em memoria e zeram ao reiniciar o container.
+  s3:
+    image: motoserver/moto:latest
+    command: ["moto_server", "s3", "-p9000", "-H0.0.0.0"]
     ports:
-      - "${MINIO_PORT:-9000}:9000"
-      - "${MINIO_CONSOLE_PORT:-9001}:9001"
-    volumes:
-      - miniodata:/data
+      - "${S3_PORT:-9000}:9000"
     env_file:
       - .env
 
@@ -69,5 +67,4 @@ services:
 
 volumes:
   pgdata:
-  miniodata:
   grafanadata:
