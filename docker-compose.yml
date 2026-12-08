@@ -38,7 +38,7 @@ services:
   # Dados do S3 mock sao em memoria e zeram ao reiniciar o container.
   s3:
     image: motoserver/moto:latest
-    command: ["moto_server", "s3", "-p9000", "-H0.0.0.0"]
+    command: ["-p9000"]
     ports:
       - "${S3_PORT:-9000}:9000"
     env_file:
