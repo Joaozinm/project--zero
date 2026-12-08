@@ -21,8 +21,5 @@ public class ProjectZero : ModuleRules
 			"OnlineSubsystem",
 			"OnlineSubsystemUtils"
 		});
-
-		// Keep exceptions off: the game module does not need them.
-		bEnableExceptions = false;
 	}
 }
